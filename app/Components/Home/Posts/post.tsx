@@ -83,9 +83,6 @@ export default function PostLayout({
           <h2>{question}</h2>
           <p className="question-excerpt">{subtext}</p>
           <div className="question-meta">
-            <span className="topic-pill">
-              {question.match(/^\[([^\]]+)\]/)?.[1] || "Discussion"}
-            </span>
             <span className="author-meta">
               <span className="mini-avatar">
                 {(firstName || "G").slice(0, 1)}
