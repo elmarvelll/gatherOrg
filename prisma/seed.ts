@@ -116,7 +116,7 @@ async function main() {
           create: {
             id: questionId,
             userID: author.id,
-            topic: `[${category}] ${title} — discussion ${Math.floor(i / topics.length) + 1}`,
+            topic: `${title} — discussion ${Math.floor(i / topics.length) + 1}`,
             content: `${content}\n\nFor this discussion, I am focusing on ${["a personal project", "a student group", "a small team", "a community website"][Math.floor(i / topics.length)]}. What has worked for you?`,
             date,
           },

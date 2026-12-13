@@ -78,7 +78,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, user }) {
       const email = user?.email ?? token.email;
 
-      if (typeof email === "string") {
+      // Resolve the database identity on sign-in or once for older tokens.
+      // Normal session checks use the signed JWT without opening a connection.
+      if (typeof email === "string" && (user || typeof token.id !== "string")) {
         const dbUser = await prisma.users.findUnique({
           where: {
             email,
