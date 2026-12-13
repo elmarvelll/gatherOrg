@@ -1,0 +1,130 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum VotingType {
+  QUESTIONS @map("questions")
+  ANSWERS   @map("answers")
+}
+
+model Users {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String?
+  firstName String?
+  lastName  String?
+  createdAt DateTime @default(now())
+
+  questions Question[]
+  answers   Answer[]
+  comments  Comment[]
+  views     View[]
+  votes     Votes[]
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  userID        String
+  topic         String   @db.VarChar(200)
+  content       String   @db.Text
+  votes         Int      @default(0)
+  upvotes       Int      @default(0)
+  downvotes     Int      @default(0)
+  aggregateVotes Int     @default(0)
+  date          DateTime @default(now())
+  questionVotes Votes[]
+
+  user    Users   @relation(fields: [userID], references: [id], onDelete: Cascade)
+  answers Answer[]
+  views   View[]
+
+  @@index([userID])
+  @@index([date])
+}
+
+model Answer {
+  id             String   @id @default(cuid())
+  userID         String
+  answer         String   @db.Text
+  iscorrect      Boolean  @default(false)
+  questionId     String
+  upvotes        Int      @default(0)
+  downvotes      Int      @default(0)
+  aggregateVotes Int      @default(0)
+  date           DateTime @default(now())
+
+  user     Users    @relation(fields: [userID], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  comments Comment[]
+  votes    Votes[]
+
+  @@index([userID])
+  @@index([questionId])
+  @@index([date])
+}
+
+model Comment {
+  id           String   @id @default(cuid())
+  userID       String
+  answerId     String
+  commentIndex Int      @default(1)
+  commentingTo String?
+  content      String   @db.Text
+  date         DateTime @default(now())
+
+  user          Users     @relation(fields: [userID], references: [id], onDelete: Cascade)
+  answer        Answer    @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  parentComment Comment?  @relation("CommentReplies", fields: [commentingTo], references: [id], onDelete: Cascade)
+  replies       Comment[] @relation("CommentReplies")
+
+  @@index([userID])
+  @@index([answerId, commentIndex])
+  @@index([commentingTo])
+}
+
+model View {
+  id        String   @id @default(cuid())
+  userID    String
+  questionId String
+  viewedAt  DateTime @default(now())
+
+  user     Users    @relation(fields: [userID], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userID])
+  @@index([questionId, viewedAt])
+}
+
+model Votes {
+  id         String   @id @default(cuid())
+  userID     String
+  votingID   String
+  votingType VotingType
+  upvotes    Int      @default(0)
+  downvotes  Int      @default(0)
+  date       DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  answerId   String?
+  questionId  String?
+
+  user     Users     @relation(fields: [userID], references: [id], onDelete: Cascade)
+  answer   Answer?   @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  question Question? @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userID, votingID, votingType])
+  @@index([votingID, votingType])
+  @@index([answerId])
+  @@index([questionId])
+  @@map("votes")
+}
+
