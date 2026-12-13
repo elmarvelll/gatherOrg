@@ -2,11 +2,15 @@ import LoginForm from "../Components/login/loginForm";
 
 export default function LoginPage() {
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-gray-100">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-        <h1 className="mb-6 text-2xl font-bold text-zinc-800">Login</h1>
-          <LoginForm /> 
+    <div className="auth-page">
+      <div className="auth-card">
+        <span className="eyebrow">WELCOME TO GATHER0RG</span>
+        <h1>Welcome back.</h1>
+        <p className="auth-subtitle">
+          Your community is one good question away.
+        </p>
+        <LoginForm />
       </div>
     </div>
   );
-}       
+}

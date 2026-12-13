@@ -1,12 +1,18 @@
 import Sidebar from "../Components/Home/NavBar/sidebar";
-
-export default function MainLayout({ children }: LayoutProps<"/">) {
+import { Suspense } from "react";
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-zinc-200">
-      <div className="grid min-h-0 w-full flex-1 grid-cols-[1fr_5fr] gap-1 p-3">
+    <div className="app-shell">
+      <Suspense fallback={<aside className="sidebar" />}>
         <Sidebar />
+      </Suspense>
+      <main id="main-content" className="main-content">
         {children}
-      </div>
+      </main>
     </div>
   );
 }

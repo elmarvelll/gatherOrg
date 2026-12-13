@@ -45,7 +45,11 @@ export default function GetPosts({ id, userID }: GetPostsProps) {
         if (isCurrent) setPosts(result.posts);
       } catch (loadError) {
         if (isCurrent) {
-          setError(loadError instanceof Error ? loadError.message : "Could not load posts.");
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Could not load posts.",
+          );
         }
       } finally {
         if (isCurrent) setLoading(false);
@@ -59,9 +63,11 @@ export default function GetPosts({ id, userID }: GetPostsProps) {
     };
   }, [id, userID]);
 
-  if (loading) return <p className="p-4 text-sm text-zinc-600">Loading posts...</p>;
+  if (loading)
+    return <p className="p-4 text-sm text-zinc-600">Loading posts...</p>;
   if (error) return <p className="p-4 text-sm text-red-600">{error}</p>;
-  if (posts.length === 0) return <p className="p-4 text-sm text-zinc-600">No posts yet.</p>;
+  if (posts.length === 0)
+    return <p className="p-4 text-sm text-zinc-600">No posts yet.</p>;
 
   return (
     <>
@@ -79,7 +85,11 @@ export default function GetPosts({ id, userID }: GetPostsProps) {
           firstName={post.user.firstName}
           lastName={post.user.lastName}
           date={post.date}
-          onDeleted={(deletedID) => setPosts((current) => current.filter((item) => item.id !== deletedID))}
+          onDeleted={(deletedID) =>
+            setPosts((current) =>
+              current.filter((item) => item.id !== deletedID),
+            )
+          }
         />
       ))}
     </>

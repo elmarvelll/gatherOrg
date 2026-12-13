@@ -8,16 +8,25 @@ type PageProps = {
 
 export default function MyQuestionsPage({ params }: PageProps) {
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4 rounded-lg bg-zinc-100 p-8 shadow-md">
+    <div className="page-panel detail-panel">
       <h1 className="text-2xl font-bold text-zinc-900">My Questions</h1>
       <div className="flex w-full justify-between gap-4">
         <span className="text-lg text-zinc-600">Questions you’ve posted</span>
-        <Link href="/question" className="text-lg text-zinc-600 hover:text-zinc-900 hover:underline">
+        <Link
+          href="/question"
+          className="text-lg text-zinc-600 hover:text-zinc-900 hover:underline"
+        >
           All Questions
         </Link>
       </div>
       <div className="min-h-0 flex-1 space-y-0 overflow-y-auto overscroll-contain">
-        <Suspense fallback={<p className="p-4 text-sm text-zinc-600">Loading your questions...</p>}>
+        <Suspense
+          fallback={
+            <p className="p-4 text-sm text-zinc-600">
+              Loading your questions...
+            </p>
+          }
+        >
           <MyQuestionPosts params={params} />
         </Suspense>
       </div>

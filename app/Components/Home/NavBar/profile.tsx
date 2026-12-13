@@ -1,13 +1,29 @@
-'use client'
+"use client";
 import { signOut, useSession } from "next-auth/react";
-
+import Link from "next/link";
 export default function Profile() {
-    const { data: session } = useSession();
-    console.log(session?.user?.firstName, session?.user?.lastName);
-    return (
-        <div className="text-sm flex w-full justify-between items-center gap-4">
-            <p className="text-zinc-900 text-md hover:cursor-pointer">{session?.user?.firstName} {session?.user?.lastName}</p>
-            <button className="hover:cursor-pointer" onClick={() => signOut()}>Logout</button>
-        </div>
-    )
-}    
+  const { data } = useSession();
+  return (
+    <div className="sidebar-profile">
+      {data?.user ? (
+        <>
+          <span className="avatar">
+            {(data.user.firstName || "G").slice(0, 1)}
+          </span>
+          <div>
+            <strong>
+              {data.user.firstName} {data.user.lastName}
+            </strong>
+            <button onClick={() => signOut({ callbackUrl: "/" })}>
+              Log out ↗
+            </button>
+          </div>
+        </>
+      ) : (
+        <Link href="/signup" className="button secondary">
+          Join the community →
+        </Link>
+      )}
+    </div>
+  );
+}
