@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## API documentation
+
+Run `npm install` and `npm run dev`, then open [Swagger UI](http://localhost:3000/api-docs).
+The raw OpenAPI 3.0 specification is available at `/api/openapi` and can be imported into Postman or other API clients.
+
+Sign in at `/login` before trying protected operations. Swagger UI sends the current browser session automatically. `POST /api/login` only checks credentials; it does not create a session. Auth.js sign-in, sign-out, and OAuth callbacks should be used through the application UI. “Try it out” sends real requests, including creates and deletes.
+
+The specification lives in `app/lib/openapi.json`. Update its paths, request bodies, responses, and schemas when API handlers change. It documents the current behavior, including the legacy login response. Swagger assets are bundled locally using `swagger-ui-dist`, following the [Swagger UI installation documentation](https://swagger.io/docs/open-source-tools/swagger-ui/usage/installation/).
+
 ## Getting Started
 
 First, run the development server:
